@@ -21,6 +21,7 @@
  */
 package lombok.eclipse.agent;
 
+import org.mangosdk.spi.ProviderFor;
 import org.objectweb.asm.ClassAdapter;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassVisitor;
@@ -29,15 +30,16 @@ import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.Opcodes;
 
 /**
- * Transforms Eclipse's <code>org.eclipse.jdt.internal.compiler.ast CompilationUnitDeclaration</code> class,
+ * Transforms Eclipse's <code>org.eclipse.jdt.internal.compiler.ast.CompilationUnitDeclaration</code> class,
  * which is the top-level AST Node class for Eclipse.
  * 
  * Transformations applied:<ul>
  * <li>A field is added: 'public transient Object $lombokAST = null;'. We use it to cache our own AST object,
  * usually of type <code>lombok.eclipse.EclipseAST.</code></li></ul>
  */
-class EclipseCUDTransformer {
-	byte[] transform(byte[] classfileBuffer) {
+@ProviderFor(EclipseTransformer.class)
+public class EclipseCUDTransformer implements EclipseTransformer {
+	public byte[] transform(byte[] classfileBuffer) {
 		ClassReader reader = new ClassReader(classfileBuffer);
 		ClassWriter writer = new ClassWriter(reader, 0);
 	
@@ -56,5 +58,9 @@ class EclipseCUDTransformer {
 			fv.visitEnd();
 			cv.visitEnd();
 		}
+	}
+	
+	@Override public String getTargetClassName() {
+		return "org/eclipse/jdt/internal/compiler/ast/CompilationUnitDeclaration";
 	}
 }
