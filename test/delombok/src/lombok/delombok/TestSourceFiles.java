@@ -28,6 +28,8 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.StringWriter;
+import java.util.ArrayList;
+import java.util.List;
 
 import lombok.delombok.CommentPreservingParser.ParseResult;
 
@@ -35,14 +37,13 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 public class TestSourceFiles {
-	
 	private static CommentPreservingParser parser;
 	
 	private static final File BEFORE_FOLDER = new File("test/delombok/resource/before");
 	private static final File AFTER_FOLDER = new File("test/delombok/resource/after");
-
-    private static final String LINE_SEPARATOR = System.getProperty("line.separator");
-
+	
+	private static final String LINE_SEPARATOR = System.getProperty("line.separator");
+	
 	@BeforeClass
 	public static void init() {
 		parser = new CommentPreservingParser();
@@ -59,9 +60,19 @@ public class TestSourceFiles {
 		}
 	}
 	
+	static String[] removeBlanks(String[] in) {
+		List<String> out = new ArrayList<String>();
+		for (String s : in) {
+			if (!s.trim().isEmpty()) out.add(s);
+		}
+		return out.toArray(new String[0]);
+	}
+	
 	private void compare(String name, String expectedFile, String actualFile) {
 		String[] expectedLines = expectedFile.split("(\\r?\\n)");
 		String[] actualLines = actualFile.split("(\\r?\\n)");
+		expectedLines = removeBlanks(expectedLines);
+		actualLines = removeBlanks(actualLines);
 		int size = Math.min(expectedLines.length, actualLines.length);
 		for (int i = 0; i < size; i++) {
 			String expected = expectedLines[i];
@@ -77,7 +88,7 @@ public class TestSourceFiles {
 			fail(String.format("Extra line %s(%d): %s\n", name, size, actualLines[size]));
 		}
 	}
-
+	
 	private String readAfter(File file) throws IOException {
 		BufferedReader reader = new BufferedReader(new FileReader(new File(AFTER_FOLDER, file.getName())));
 		StringBuilder result = new StringBuilder();
