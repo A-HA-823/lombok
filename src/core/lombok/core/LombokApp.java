@@ -21,6 +21,8 @@
  */
 package lombok.core;
 
+import java.util.List;
+
 /**
  * Implement this class, and add yourself as a provider for it, to become an app runnable by running lombok.jar as a jar.
  * 
@@ -31,10 +33,20 @@ public interface LombokApp {
 	 * @param args The arguments; analogous to what's passed to {@code public static void main(String[] args)} methods.
 	 * @return The return value. Don't call {@code System.exit} yourself.
 	 */
-	public int runApp(String[] args) throws Exception;
+	public int runApp(List<String> args) throws Exception;
 	
 	/**
 	 * @return Your app name. For example {@code delombok}.
 	 */
 	public String getAppName();
+	
+	/**
+	 * @return Description of this app, for the command line.
+	 */
+	public String getAppDescription();
+	
+	/**
+	 * @return When lombok.jar is executed with any of these strings as first argument, your app will be started.
+	 */
+	public List<String> getAppAliases();
 }
