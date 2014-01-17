@@ -27,8 +27,8 @@ public interface ConfigurationErrorReporterFactory {
 		public ConfigurationErrorReporter createFor(final String description) {
 			return new ConfigurationErrorReporter() {
 				@Override
-				public void report(String error) {
-					System.err.printf("Error in %s: %s\n", description, error);
+				public void report(String error, int lineNumber, String line) {
+					System.err.printf("%s (%s:%d)", error, description, lineNumber);
 				}
 			};
 		}
