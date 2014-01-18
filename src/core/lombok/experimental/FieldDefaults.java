@@ -27,8 +27,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 import lombok.AccessLevel;
-import lombok.core.FlagUsageType;
-import lombok.core.configuration.ConfigurationKey;
 
 /**
  * Adds modifiers to each field in the type with this annotation.
@@ -43,13 +41,6 @@ import lombok.core.configuration.ConfigurationKey;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.SOURCE)
 public @interface FieldDefaults {
-	/**
-	 * lombok configuration: {@code lombok.FieldDefaults.flagUsage} = {@code WARNING} | {@code ERROR}.
-	 * 
-	 * If set, <em>any</em> usage of {@code @FieldDefaults} results in a warning / error.
-	 */
-	ConfigurationKey<FlagUsageType> FLAG_USAGE = new ConfigurationKey<FlagUsageType>("lombok.FieldDefaults.flagUsage") {};
-	
 	AccessLevel level() default AccessLevel.NONE;
 	boolean makeFinal() default false;
 }
