@@ -51,9 +51,8 @@ import com.sun.tools.javac.util.Name;
 
 @ProviderFor(JavacSingularizer.class)
 public class JavacGuavaSetListSingularizer extends JavacGuavaSingularizer {
-	// TODO all maps
-	// TODO com.google.common.collect.ImmutableTable.
-	// TODO com.google.common.collect.ImmutableRangeSet.
+	// TODO com.google.common.collect.ImmutableTable
+	// TODO com.google.common.collect.ImmutableRangeSet
 	// TODO com.google.common.collect.ImmutableMultiset and com.google.common.collect.ImmutableSortedMultiset
 	@Override public LombokImmutableList<String> getSupportedTypes() {
 		return LombokImmutableList.of(
