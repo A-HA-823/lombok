@@ -44,7 +44,7 @@ public class RhdsLocationProvider extends EclipseLocationProvider {
 	}
 	
 	@Override protected IdeLocation makeLocation(String name, File ini) throws CorruptedIdeLocationException {
-		return new JbdsLocation(name, ini);
+		return new RhdsLocation(name, ini);
 	}
 	
 	@Override protected String getMacAppName() {
