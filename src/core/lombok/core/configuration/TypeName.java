@@ -21,6 +21,8 @@
  */
 package lombok.core.configuration;
 
+import lombok.core.JavaIdentifiers;
+
 public final class TypeName {
 	private final String name;
 	
@@ -29,7 +31,16 @@ public final class TypeName {
 	}
 	
 	public static TypeName valueOf(String name) {
-		return new TypeName(name);
+		if (name == null || name.trim().isEmpty()) {
+			return null;
+		}
+		String trimmedName = name.trim();
+		for (String identifier : trimmedName.split(".")) {
+			if (!JavaIdentifiers.isValidJavaIdentifier(identifier)) {
+				throw new IllegalArgumentException("Invalid type name " + trimmedName + " (part " + identifier + ")");
+			}
+		}
+		return new TypeName(trimmedName);
 	}
 	
 	@Override public boolean equals(Object obj) {
@@ -42,6 +53,10 @@ public final class TypeName {
 	}
 	
 	@Override public String toString() {
+		return name;
+	}
+	
+	public String getName() {
 		return name;
 	}
 }
