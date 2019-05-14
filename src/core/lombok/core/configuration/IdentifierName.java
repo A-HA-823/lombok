@@ -23,7 +23,7 @@ package lombok.core.configuration;
 
 import lombok.core.JavaIdentifiers;
 
-public final class IdentifierName {
+public final class IdentifierName implements ConfigurationValueType {
 	private final String name;
 	
 	private IdentifierName(String name) {
@@ -41,6 +41,14 @@ public final class IdentifierName {
 		return new IdentifierName(trimmedName);
 	}
 	
+	public static String description() {
+		return "identifier-name";
+	}
+	
+	public static String exampleValue() {
+		return "<javaIdentifier>";
+	}
+	
 	@Override public boolean equals(Object obj) {
 		if (!(obj instanceof IdentifierName)) return false;
 		return name.equals(((IdentifierName) obj).name);
@@ -56,5 +64,9 @@ public final class IdentifierName {
 	
 	public String getName() {
 		return name;
+	}
+	
+	public char[] getCharArray() {
+		return name.toCharArray();
 	}
 }
