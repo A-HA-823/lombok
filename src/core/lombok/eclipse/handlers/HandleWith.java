@@ -121,7 +121,7 @@ public class HandleWith extends EclipseAnnotationHandler<With> {
 	}
 	
 	@Override public void handle(AnnotationValues<With> annotation, Annotation ast, EclipseNode annotationNode) {
-		handleExperimentalFlagUsage(annotationNode, ConfigurationKeys.WITH_FLAG_USAGE, "@With");
+		handleFlagUsage(annotationNode, ConfigurationKeys.WITH_FLAG_USAGE, "@With");
 		
 		EclipseNode node = annotationNode.up();
 		AccessLevel level = annotation.getInstance().value();
@@ -153,9 +153,9 @@ public class HandleWith extends EclipseAnnotationHandler<With> {
 	}
 	
 	public void createWithForField(
-			AccessLevel level, EclipseNode fieldNode, EclipseNode sourceNode,
-			boolean whineIfExists, List<Annotation> onMethod,
-			List<Annotation> onParam) {
+		AccessLevel level, EclipseNode fieldNode, EclipseNode sourceNode,
+		boolean whineIfExists, List<Annotation> onMethod,
+		List<Annotation> onParam) {
 		
 		ASTNode source = sourceNode.get();
 		if (fieldNode.getKind() != Kind.FIELD) {
@@ -215,7 +215,7 @@ public class HandleWith extends EclipseAnnotationHandler<With> {
 		injectMethod(fieldNode.up(), method);
 	}
 	
-	public MethodDeclaration createWith(TypeDeclaration parent, EclipseNode fieldNode, String name, int modifier, EclipseNode sourceNode, List<Annotation> onMethod, List<Annotation> onParam, boolean makeAbstract ) {
+	public MethodDeclaration createWith(TypeDeclaration parent, EclipseNode fieldNode, String name, int modifier, EclipseNode sourceNode, List<Annotation> onMethod, List<Annotation> onParam, boolean makeAbstract) {
 		ASTNode source = sourceNode.get();
 		if (name == null) return null;
 		FieldDeclaration field = (FieldDeclaration) fieldNode.get();
