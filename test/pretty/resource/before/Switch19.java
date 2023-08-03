@@ -1,4 +1,4 @@
-// version 19:
+// version 19:20
 public class Switch19 {
 	String switchPatternMatching(Object o) {
 		return switch (o) {
